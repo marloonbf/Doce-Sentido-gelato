@@ -1,0 +1,161 @@
+// BOTÕES
+.btn {
+    @include btn-base;
+  
+    &--header {
+      background: radial-gradient(circle at top, $beige-soft, $beige);
+      color: $brown-dark;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.85);
+    }
+  
+    &--primary {
+      background: radial-gradient(circle at top, $beige-soft, $copper);
+      color: $brown-dark;
+      font-weight: 600;
+      box-shadow: $shadow-soft;
+  
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 24px 40px rgba(0, 0, 0, 0.9);
+      }
+    }
+  
+    &--outline {
+      border-color: rgba(245, 227, 200, 0.55);
+      color: rgba(250, 241, 228, 0.9);
+      background: rgba(15, 7, 5, 0.5);
+  
+      &:hover {
+        background: rgba(245, 227, 200, 0.08);
+        transform: translateY(-2px);
+      }
+    }
+  }
+  
+  // DOTS DO HERO
+  .hero-dots {
+    margin-top: 0.8rem;
+    display: flex;
+    gap: 0.4rem;
+    justify-content: center;
+  
+    &__dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 227, 200, 0.7);
+      background: transparent;
+      cursor: pointer;
+      transition: all $transition-fast;
+  
+      &--active {
+        background: $gold;
+        transform: scale(1.15);
+      }
+    }
+  }
+  
+  // CARD DE DESTAQUE (Panetones, Cardápio, Parceiros)
+  .highlights {
+    padding: 1.7rem 0 0.9rem;
+  
+    &__grid {
+      @include container;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.4rem;
+    }
+  }
+  
+  .highlight-card {
+    background: linear-gradient(
+      135deg,
+      rgba(243, 224, 194, 0.18),
+      rgba(243, 224, 194, 0.05)
+    );
+    border-radius: $radius-md;
+    padding: 1.1rem 1.1rem 1.3rem;
+    border: 1px solid rgba(245, 227, 200, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    cursor: pointer;
+    transition: transform $transition-fast, box-shadow $transition-fast,
+      border $transition-fast;
+  
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.7);
+      border-color: rgba(245, 227, 200, 0.32);
+    }
+  
+    &__icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      background: radial-gradient(circle at top, $beige-soft, $copper);
+      border: 2px solid rgba(0, 0, 0, 0.7);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: $brown-dark;
+    }
+  
+    &__title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+  
+    &__text {
+      font-size: 0.86rem;
+      color: rgba(245, 227, 200, 0.8);
+    }
+  }
+  
+  // SLIDER GENÉRICO (PARCEIROS / CLIENTES)
+  .slider {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+  
+  .slider__viewport {
+    overflow: hidden;
+    width: 100%;
+  }
+  
+  .slider__track {
+    display: flex;
+    transition: transform 0.7s ease;
+    will-change: transform;
+  }
+  
+  .slider__item {
+    flex: 0 0 100%;
+    padding-right: 1rem;
+  }
+  
+  @media (min-width: 720px) {
+    .slider--partners .slider__item {
+      flex-basis: 50%;
+    }
+  
+    .slider--clients .slider__item {
+      flex-basis: 50%;
+    }
+  }
+  
+  @media (min-width: 1024px) {
+    .slider--partners .slider__item {
+      flex-basis: 33.333%;
+    }
+  
+    .slider--clients .slider__item {
+      flex-basis: 33.333%;
+    }
+  }
+  

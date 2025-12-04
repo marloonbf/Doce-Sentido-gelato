@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Doce Sentido Gelato</title>
+
+  <!-- CSS gerado do SASS -->
+  <link rel="stylesheet" href="assets/css/main.css" />
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="#topo" class="logo">
+        <div class="logo__icon">
+          <!-- bolinha DS -->
+          <img src="assets/images/logo (2).jpg" alt="Doce Sentido" />
+        </div>
+
+        <div class="logo__text">
+          <span class="logo__name-main">DOCE</span>
+          <span class="logo__name-highlight">Sentido</span>
+          <span class="logo__subtitle">GELATO</span>
+        </div>
+      </a>
+
+      <nav class="nav">
+        <button class="nav__toggle" id="navToggle">MENU</button>
+
+        <ul class="nav__list" id="navList">
+          <li><a href="#panetones">Panetones</a></li>
+          <li><a href="#cardapio">Cardápio</a></li>
+          <li><a href="#parceiros">Parceiros</a></li>
+          <li><a href="#clientes">Vocês</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+
+        <a href="https://wa.me/5500000000000" target="_blank" class="btn btn--header">
+          📲 Pedir agora
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- HERO COM CARROSSEL -->
+    <section class="hero">
+      <div class="hero__grid">
+        <div class="hero__text reveal">
+          <p class="hero__tagline">Sorveteria • Desde 2012</p>
+          <h1 class="hero__title">
+            O sabor em sua forma <span>mais nobre.</span>
+          </h1>
+          <p class="hero__subtitle">
+            Gelatos artesanais com textura cremosa, embalagens marcantes e sabores que
+            remetem às melhores lembranças. Do pote de 500ml ao balde profissional.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#panetones" class="btn btn--primary">🎄 Panetones especiais</a>
+            <a href="#cardapio" class="btn btn--outline">🍨 Ver cardápio completo</a>
+          </div>
+
+          <div class="hero__badges">
+            <span>Gelato artesanal</span>
+            <span>RJ &amp; SP</span>
+            <span>4 estrelas de sabor</span>
+          </div>
+        </div>
+
+        <div class="hero__media reveal">
+          <div class="hero-carousel" id="heroCarousel">
+            <div class="hero-carousel__slide hero-carousel__slide--active">
+              <img src="assets/images/hero-1.jpg" alt="Potes Doce Sentido" />
+              <div class="hero-carousel__tag">★ Assinatura Doce Sentido</div>
+            </div>
+            <div class="hero-carousel__slide">
+              <img src="assets/images/hero-2.jpg" alt="Sabores de gelato" />
+              <div class="hero-carousel__tag">🍨 Clássicos &amp; Premium</div>
+            </div>
+            <div class="hero-carousel__slide">
+              <img src="assets/images/hero-3.jpg" alt="Vitrine de gelatos" />
+              <div class="hero-carousel__tag">🎁 Presente perfeito</div>
+            </div>
+          </div>
+
+          <div class="hero-dots" id="heroDots">
+            <button class="hero-dots__dot hero-dots__dot--active" data-slide="0"></button>
+            <button class="hero-dots__dot" data-slide="1"></button>
+            <button class="hero-dots__dot" data-slide="2"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESTAQUES -->
+    <section class="highlights">
+      <div class="highlights__grid">
+        <a href="#panetones" class="highlight-card reveal">
+          <div class="highlight-card__icon">🎄</div>
+          <h3 class="highlight-card__title">Panetones</h3>
+          <p class="highlight-card__text">
+            Linha natalina com chocottones recheados, pistache e muito chocolate.
+          </p>
+        </a>
+
+        <a href="#cardapio" class="highlight-card reveal">
+          <div class="highlight-card__icon">🍨</div>
+          <h3 class="highlight-card__title">Cardápio</h3>
+          <p class="highlight-card__text">
+            Potes 500ml, 1,5L, 5L e 10L em sabores clássicos e premium.
+          </p>
+        </a>
+
+        <a href="#parceiros" class="highlight-card reveal">
+          <div class="highlight-card__icon">🤝</div>
+          <h3 class="highlight-card__title">Parceiros</h3>
+          <p class="highlight-card__text">
+            Empresas que servem Doce Sentido em sobremesas e taças especiais.
+          </p>
+        </a>
+      </div>
+    </section>
+
+    <!-- PANETONES -->
+    <section class="section" id="panetones">
+      <div class="section__header reveal">
+        <div>
+          <p class="section__kicker">Natal • Edição Especial</p>
+          <h2 class="section__title">Panetones &amp; Chocottones Premium</h2>
+        </div>
+        <p class="section__subtitle">
+          Inspirados nas embalagens da marca: bege, chocolate, estrelas e muito recheio.
+        </p>
+      </div>
+
+      <div class="panetone">
+        <div class="panetone__card reveal">
+          <span class="panetone__badge">Edição limitada</span>
+          <h3 class="panetone__title">Chocottone de Pistache</h3>
+          <p class="panetone__note">
+            Massa macia, super recheio cremoso de pistache e muuuito chocolate.
+          </p>
+          <ul class="panetone__list">
+            <li>Massa tradicional com gotas de chocolate</li>
+            <li>Recheio cremoso de pistache</li>
+            <li>Cobertura de chocolate branco</li>
+            <li>Pistache triturado na finalização</li>
+          </ul>
+          <p class="panetone__tagline">
+            Encomendas abertas. Quantidades limitadas para o fim de ano.
+          </p>
+          <a href="https://wa.me/5500000000000" target="_blank" class="btn btn--primary">
+            💬 Fazer encomenda
+          </a>
+        </div>
+
+        <div class="panetone__media reveal">
+          <div class="panetone__image">
+            <img src="assets/images/panetone.jpg" alt="Panetone Doce Sentido" />
+          </div>
+          <div class="panetone__info">
+            Presente com cara de Doce Sentido 🎁<br />
+            Caixas no mesmo bege das embalagens, detalhes em marrom chocolate
+            e estrelas douradas.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARDÁPIO -->
+    <section class="section" id="cardapio">
+      <div class="section__header reveal">
+        <div>
+          <p class="section__kicker">Cardápio</p>
+          <h2 class="section__title">Sabores em todos os tamanhos</h2>
+        </div>
+        <p class="section__subtitle">
+          Do pote de 500ml para casa aos potes de 5L e 10L para parceiros.
+        </p>
+      </div>
+
+      <div class="cardapio">
+        <div class="cardapio__box reveal">
+          <h3>Potes 500ml &amp; 1,5L</h3>
+          <div class="cardapio__cols">
+            <ul>
+              <li>Pistache</li>
+              <li>Ninho com Avelã</li>
+              <li>Amarena</li>
+              <li>Ferrero</li>
+              <li>Baunilha</li>
+            </ul>
+            <ul>
+              <li>Morango</li>
+              <li>Doce de Leite</li>
+              <li>Banana Caramelada</li>
+              <li>Romeu e Julieta</li>
+              <li>Chocolate</li>
+            </ul>
+          </div>
+          <small>Consulte os sabores do dia pelo WhatsApp.</small>
+        </div>
+
+        <div class="cardapio__image reveal">
+          <img src="assets/images/potes.jpg" alt="Potes de gelato Doce Sentido" />
+        </div>
+      </div>
+    </section>
+
+    <!-- PARCEIROS (CARROSSEL) -->
+    <section class="section" id="parceiros">
+      <div class="section__header reveal">
+        <div>
+          <p class="section__kicker">Parceiros</p>
+          <h2 class="section__title">Empresas que confiam na Doce Sentido</h2>
+        </div>
+        <p class="section__subtitle">
+          Pizzarias, restaurantes, cafés e docerias que escolheram o nosso gelato.
+        </p>
+      </div>
+
+      <div class="parceiros">
+        <div class="slider slider--partners">
+          <div class="slider__viewport">
+            <div class="slider__track" id="partnersSlider">
+              <article class="parceiro-card slider__item reveal">
+                <div class="parceiro-card__media">
+                  <img src="assets/images/parceiros-1.jpg" alt="Maglia Pizza" />
+                </div>
+                <div class="parceiro-card__body">
+                  <h3>Maglia Pizza</h3>
+                  <p>Sobremesas especiais com uma bola generosa de Doce Sentido.</p>
+                </div>
+              </article>
+
+              <article class="parceiro-card slider__item reveal">
+                <div class="parceiro-card__media">
+                  <img src="assets/images/parceria.jpg" alt="Parceiro 2" />
+                </div>
+                <div class="parceiro-card__body">
+                  <h3>Gigante nordestino</h3>
+                  <p>Carta de sobremesas com sabores exclusivos Doce Sentido Gelato.</p>
+                </div>
+              </article>
+
+              <article class="parceiro-card slider__item reveal">
+                <div class="parceiro-card__media">
+                  <img src="assets/images/paceira3.jpg" alt="Cafeteria Bella" />
+                </div>
+                <div class="parceiro-card__body">
+                  <h3>Cafeteria Bella</h3>
+                  <p>Taças com gelato cremoso para acompanhar cafés especiais.</p>
+                </div>
+              </article>
+
+              <article class="parceiro-card slider__item reveal">
+                <div class="parceiro-card__media">
+                  <img src="assets/images/paceira3.jpg" alt="Cafeteria Bella" />
+                </div>
+                <div class="parceiro-card__body">
+                  <h3>burgueirosinsanos</h3>
+                  <p>Taças com gelato cremoso para acompanhar cafés especiais.</p>
+                </div>
+              </article>
+
+              <article class="parceiro-card slider__item reveal">
+                <div class="parceiro-card__media">
+                  <img src="assets/images/paceira3.jpg" alt="Cafeteria Bella" />
+                </div>
+                <div class="parceiro-card__body">
+                  <h3>Pizza Original</h3>
+                  <p>Taças com gelato cremoso para acompanhar cafés especiais.</p>
+                </div>
+              </article>
+
+              <article class="parceiro-card slider__item reveal">
+                <div class="parceiro-card__media">
+                  <img src="assets/images/paceira3.jpg" alt="Cafeteria Bella" />
+                </div>
+                <div class="parceiro-card__body">
+                  <h3>Cafeteria Bella</h3>
+                  <p>Taças com gelato cremoso para acompanhar cafés especiais.</p>
+                </div>
+              </article>
+
+              <article class="parceiro-card slider__item reveal">
+                <div class="parceiro-card__media">
+                  <img src="assets/images/paceira3.jpg" alt="Cafeteria Bella" />
+                </div>
+                <div class="parceiro-card__body">
+                  <h3>Cafeteria Bella</h3>
+                  <p>Taças com gelato cremoso para acompanhar cafés especiais.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENTES (CARROSSEL) -->
+    <section class="section" id="clientes">
+      <div class="section__header reveal">
+        <div>
+          <p class="section__kicker">Vocês</p>
+          <h2 class="section__title">Quem prova, lembra pra sempre ❤️</h2>
+        </div>
+        <p class="section__subtitle">
+          Relatos e registros reais de clientes com Doce Sentido.
+        </p>
+      </div>
+
+      <div class="clientes">
+        <div class="slider slider--clients">
+          <div class="slider__viewport">
+            <div class="slider__track" id="clientsSlider">
+              <div class="clientes__foto slider__item reveal">
+                <img src="assets/images/clientes-1.jpg" alt="Cliente 1" />
+              </div>
+              <div class="clientes__foto slider__item reveal">
+                <img src="assets/images/photo_2.jpg" alt="Cliente 2" />
+              </div>
+              <div class="clientes__foto slider__item reveal">
+                <img src="assets/images/photo_4.jpg" alt="Cliente 3" />
+              </div>
+              <div class="clientes__foto slider__item reveal">
+                <img src="assets/images/photo_4.jpg" alt="Cliente 3" />
+              </div>
+              <div class="clientes__foto slider__item reveal">
+                <img src="assets/images/photo_4.jpg" alt="Cliente 3" />
+              </div>
+              <div class="clientes__foto slider__item reveal">
+                <img src="assets/images/photo_4.jpg" alt="Cliente 3" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="clientes__depoimentos reveal">
+          <p>“O chocottone de pistache é surreal, nunca comi nada igual.”</p>
+          <p>“Usei o gelato na sobremesa do restaurante e os clientes não param de pedir.”</p>
+          <a href="https://www.instagram.com/docesentido_/" target="_blank" class="btn btn--primary">
+            📸 Ver mais no Instagram
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="section" id="contato">
+      <div class="section__header reveal">
+        <div>
+          <p class="section__kicker">Contato</p>
+          <h2 class="section__title">Vamos combinar o próximo gelato?</h2>
+        </div>
+        <p class="section__subtitle">
+          Pedidos, encomendas e propostas de parceria.
+        </p>
+      </div>
+
+      <div class="contato reveal">
+        <p><strong>WhatsApp:</strong> (00) 00000-0000</p>
+        <p><strong>Instagram:</strong> @docesentido_</p>
+        <p><strong>Atendimento:</strong> Rio de Janeiro &amp; São Paulo.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <div class="logo__icon">
+          <img src="assets/images/logo (2).jpg" alt="Doce Sentido" />
+        </div>
+        <div class="footer__text">
+          <span>O sabor em sua forma mais nobre.</span>
+          <small>Desde 2012 • Rio de Janeiro &amp; São Paulo</small>
+        </div>
+      </div>
+      <div class="footer__links">
+        <a href="https://wa.me/5500000000000" target="_blank">WhatsApp</a>
+        <a href="https://www.instagram.com/docesentido_/" target="_blank">Instagram</a>
+      </div>
+    </div>
+    <div class="footer__copy">
+      © <span id="year"></span> Doce Sentido Gelato. Todos os direitos reservados.
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

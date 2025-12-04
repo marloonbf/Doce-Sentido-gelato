@@ -1,0 +1,10 @@
+# Arquivos do Sass
+*.css.map
+.sass-cache/
+
+# Dependências (se usar npm depois)
+node_modules/
+
+# Sistemas operacionais
+.DS_Store
+Thumbs.db

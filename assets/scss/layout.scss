@@ -1,0 +1,545 @@
+// HEADER / NAV / LOGO
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    background: rgba(19, 9, 5, 0.97);
+    border-bottom: 1px solid rgba(243, 224, 194, 0.2);
+  
+    &__inner {
+      @include container;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 1.5rem;
+    }
+  }
+  
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  
+    &__icon {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: $beige-soft;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.75);
+  
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+        position: relative;
+        z-index: 2;
+      }
+  
+      &::after {
+        content: "";
+        position: absolute;
+        inset: -4px;
+        border-radius: 50%;
+        border: 2px solid rgba(250, 241, 228, 0.25);
+        border-top-color: $gold;
+        border-right-color: $gold;
+        border-bottom-color: transparent;
+        border-left-color: transparent;
+        animation: logo-spin 4s linear infinite;
+        z-index: 1;
+      }
+    }
+  
+    &__text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+  
+    &__name-main {
+      font-size: 0.82rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+    }
+  
+    &__name-highlight {
+      font-family: "Playfair Display", serif;
+      font-size: 0.9rem;
+      color: $gold;
+      margin-top: -2px;
+    }
+  
+    &__subtitle {
+      font-size: 0.6rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(245, 227, 200, 0.8);
+      margin-top: 1px;
+    }
+  }
+  
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  
+    &__list {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      list-style: none;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+  
+      a {
+        position: relative;
+        padding-bottom: 0.15rem;
+        color: rgba(250, 241, 228, 0.9);
+  
+        &::after {
+          content: "";
+          position: absolute;
+          left: 0;
+          bottom: 0;
+          width: 0;
+          height: 2px;
+          border-radius: 999px;
+          background: linear-gradient(90deg, $copper, $gold);
+          transition: width $transition-fast;
+        }
+  
+        &:hover::after {
+          width: 100%;
+        }
+      }
+    }
+  
+    &__toggle {
+      display: none;
+      background: none;
+      border: 1px solid rgba(245, 227, 200, 0.4);
+      border-radius: 999px;
+      padding: 0.4rem 0.75rem;
+      color: #fdf3e3;
+      font-size: 0.9rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+  }
+  
+  // HERO
+  .hero {
+    padding: 3.2rem 0 3rem;
+  
+    &__grid {
+      @include container;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.05fr);
+      gap: 3rem;
+      align-items: center;
+    }
+  
+    &__tagline {
+      font-size: 0.8rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(249, 237, 215, 0.86);
+      margin-bottom: 0.7rem;
+  
+      &::before {
+        content: "★";
+        color: $gold;
+        margin-right: 0.5rem;
+      }
+    }
+  
+    &__title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.5rem, 3.4vw + 1.4rem, 3.4rem);
+      line-height: 1.03;
+      margin-bottom: 0.75rem;
+      color: #fff3dd;
+  
+      span {
+        color: $gold;
+      }
+    }
+  
+    &__subtitle {
+      font-size: 0.98rem;
+      max-width: 30rem;
+      color: rgba(250, 241, 228, 0.9);
+      margin-bottom: 1.5rem;
+    }
+  
+    &__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.4rem;
+    }
+  
+    &__badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+  
+      span {
+        padding: 0.35rem 0.8rem;
+        border-radius: 999px;
+        border: 1px solid rgba(245, 227, 200, 0.28);
+        background: rgba(10, 6, 4, 0.8);
+      }
+    }
+  
+    &__media {
+      position: relative;
+    }
+  }
+  
+  // CARROSSEL DO HERO
+  .hero-carousel {
+    position: relative;
+    border-radius: $radius-lg;
+    overflow: hidden;
+    background: $beige;
+    box-shadow: $shadow-soft;
+    height: 340px;
+    aspect-ratio: 4 / 3;
+  
+    &__slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(1.02);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+  
+      &--active {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  
+    &__tag {
+      position: absolute;
+      left: 1rem;
+      bottom: 1rem;
+      background: rgba(18, 8, 5, 0.9);
+      color: $text-light;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+  }
+  
+  // PANETONE
+  .panetone {
+    @include container;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: flex-start;
+  
+    &__card {
+      background: $beige-soft;
+      color: $brown-dark;
+      border-radius: $radius-lg;
+      padding: 1.4rem 1.5rem 1.6rem;
+      box-shadow: $shadow-soft;
+    }
+  
+    &__badge {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: $brown;
+      margin-bottom: 0.25rem;
+      display: inline-block;
+    }
+  
+    &__title {
+      font-family: "Playfair Display", serif;
+      font-size: 1.6rem;
+      margin-bottom: 0.45rem;
+    }
+  
+    &__note {
+      font-size: 0.88rem;
+      margin-bottom: 0.7rem;
+    }
+  
+    &__list {
+      list-style: disc;
+      margin-left: 1.1rem;
+      font-size: 0.9rem;
+      display: grid;
+      gap: 0.25rem;
+    }
+  
+    &__tagline {
+      margin-top: 0.8rem;
+      font-size: 0.8rem;
+    }
+  
+    &__media {
+      display: grid;
+      gap: 1rem;
+    }
+  
+    &__image {
+      border-radius: $radius-md;
+      overflow: hidden;
+      box-shadow: $shadow-soft;
+  
+      img {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+      }
+    }
+  
+    &__info {
+      border-radius: $radius-md;
+      border: 1px solid rgba(245, 227, 200, 0.2);
+      padding: 0.9rem 1rem;
+      font-size: 0.86rem;
+    }
+  }
+  
+  // CARDÁPIO
+  .cardapio {
+    @include container;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: flex-start;
+  
+    &__box {
+      background: rgba(15, 8, 5, 0.9);
+      border-radius: $radius-lg;
+      border: 1px solid rgba(245, 227, 200, 0.22);
+      padding: 1.4rem 1.5rem;
+      box-shadow: $shadow-soft;
+      font-size: 0.9rem;
+    }
+  
+    &__cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin: 0.7rem 0 0.4rem;
+  
+      ul {
+        list-style: none;
+  
+        li {
+          margin-bottom: 0.15rem;
+        }
+      }
+    }
+  
+    &__image {
+      border-radius: $radius-lg;
+      overflow: hidden;
+      box-shadow: $shadow-soft;
+  
+      img {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+      }
+    }
+  }
+  
+  // PARCEIROS
+  .parceiros {
+    @include container;
+  }
+  
+  .parceiro-card {
+    background: rgba(15, 8, 5, 0.92);
+    border-radius: $radius-lg;
+    border: 1px solid rgba(245, 227, 200, 0.22);
+    box-shadow: $shadow-soft;
+    overflow: hidden;
+    transition: transform $transition-fast, box-shadow $transition-fast;
+  
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 42px rgba(0, 0, 0, 0.9);
+    }
+  
+    &__media img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+    }
+  
+    &__body {
+      padding: 0.9rem 1.1rem 1.1rem;
+      font-size: 0.9rem;
+    }
+  }
+  
+  // CLIENTES
+  .clientes {
+    @include container;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+  
+    &__foto img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: $radius-md;
+      box-shadow: $shadow-soft;
+    }
+  
+    &__depoimentos {
+      background: rgba(15, 8, 5, 0.92);
+      border-radius: $radius-lg;
+      border: 1px solid rgba(245, 227, 200, 0.22);
+      padding: 1.4rem 1.5rem;
+      font-size: 0.9rem;
+      box-shadow: $shadow-soft;
+  
+      p + p {
+        margin-top: 0.6rem;
+      }
+  
+      .btn {
+        margin-top: 1rem;
+      }
+    }
+  }
+  
+  // CONTATO
+  .contato {
+    @include container;
+    background: rgba(15, 8, 5, 0.9);
+    border-radius: $radius-lg;
+    border: 1px solid rgba(245, 227, 200, 0.22);
+    padding: 1.4rem 1.5rem;
+    box-shadow: $shadow-soft;
+    font-size: 0.9rem;
+  
+    p + p {
+      margin-top: 0.5rem;
+    }
+  }
+  
+  // FOOTER
+  .footer {
+    border-top: 1px solid rgba(245, 227, 200, 0.2);
+    padding: 1.8rem 0 2.2rem;
+    margin-top: 1rem;
+    background: radial-gradient(circle at top, #241309, #110705);
+  
+    &__inner {
+      @include container;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.86rem;
+    }
+  
+    &__brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+  
+    &__text small {
+      display: block;
+      font-size: 0.78rem;
+      opacity: 0.8;
+    }
+  
+    &__links {
+      display: flex;
+      gap: 0.8rem;
+  
+      a {
+        border-radius: 999px;
+        border: 1px solid rgba(245, 227, 200, 0.25);
+        padding: 0.45rem 0.9rem;
+        font-size: 0.8rem;
+      }
+    }
+  
+    &__copy {
+      @include container;
+      margin-top: 1.4rem;
+      font-size: 0.78rem;
+      opacity: 0.65;
+      text-align: center;
+    }
+  }
+  
+  // RESPONSIVO
+  @media (max-width: 900px) {
+    .hero__grid,
+    .panetone,
+    .cardapio,
+    .clientes {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  
+    .hero__media {
+      order: -1;
+      margin-bottom: 1rem;
+    }
+  }
+  
+  @media (max-width: 720px) {
+    .nav__list {
+      display: none;
+      position: absolute;
+      right: 1.5rem;
+      top: 3.25rem;
+      flex-direction: column;
+      align-items: flex-end;
+      padding: 0.9rem 1.1rem;
+      background: rgba(15, 8, 5, 0.97);
+      border-radius: 12px;
+      border: 1px solid rgba(245, 227, 200, 0.2);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.95);
+  
+      &.show {
+        display: flex;
+      }
+    }
+  
+    .nav__toggle {
+      display: inline-flex;
+    }
+  
+    .btn--header {
+      display: none;
+    }
+  
+    .hero__actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+  
