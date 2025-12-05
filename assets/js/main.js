@@ -12,15 +12,26 @@ if (navToggle && navList) {
   });
 }
 
-// HERO CAROUSEL (fade + dots)
+// HERO CAROUSEL (fade + dots dinâmicos)
 function initHeroCarousel() {
   const carousel = document.getElementById("heroCarousel");
   const dotsContainer = document.getElementById("heroDots");
   if (!carousel || !dotsContainer) return;
 
   const slides = carousel.querySelectorAll(".hero-carousel__slide");
-  const dots = dotsContainer.querySelectorAll(".hero-dots__dot");
   if (!slides.length) return;
+
+  // cria as bolinhas dinamicamente
+  dotsContainer.innerHTML = "";
+  const dots = [];
+  slides.forEach((_, i) => {
+    const dot = document.createElement("button");
+    dot.className =
+      "hero-dots__dot" + (i === 0 ? " hero-dots__dot--active" : "");
+    dot.dataset.slide = i;
+    dotsContainer.appendChild(dot);
+    dots.push(dot);
+  });
 
   let index = 0;
   let timer;
@@ -44,23 +55,21 @@ function initHeroCarousel() {
     timer = setInterval(nextSlide, 3500);
   }
 
-  function resetAuto() {
-    clearInterval(timer);
-    startAuto();
-  }
-
+  // clique nas bolinhas
   dots.forEach((dot) => {
     dot.addEventListener("click", () => {
       const i = Number(dot.dataset.slide);
       goToSlide(i);
-      resetAuto();
+      clearInterval(timer);
+      startAuto();
     });
   });
 
   startAuto();
 }
 
-// SLIDER HORIZONTAL (parceiros / clientes)
+
+// SLIDER HORIZONTAL (parceiros / clientes / chocottones)
 function initHorizontalSlider(trackId, intervalMs = 4000) {
   const track = document.getElementById(trackId);
   if (!track) return;
@@ -101,7 +110,6 @@ function initHorizontalSlider(trackId, intervalMs = 4000) {
 
   track.addEventListener("mouseenter", () => clearInterval(timer));
   track.addEventListener("mouseleave", () => startAuto());
-
   window.addEventListener("resize", () => updatePosition());
 
   updatePosition();
@@ -131,3 +139,4 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 initHeroCarousel();
 initHorizontalSlider("partnersSlider", 3800);
 initHorizontalSlider("clientsSlider", 3600);
+initHorizontalSlider("chocottonesSlider", 3400);

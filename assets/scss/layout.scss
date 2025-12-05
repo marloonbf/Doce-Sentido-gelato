@@ -248,6 +248,59 @@
     }
   }
   
+  // QUEM SOMOS
+  .quem-somos {
+    @include container;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+  
+    &__texto {
+      font-size: 0.96rem;
+      color: rgba(245, 227, 200, 0.9);
+  
+      p + p {
+        margin-top: 0.7rem;
+      }
+    }
+  
+    &__foto {
+      border-radius: $radius-lg;
+      overflow: hidden;
+      box-shadow: $shadow-soft;
+  
+      img {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+      }
+    }
+  }
+  
+  // PRODUTOS
+  .produtos {
+    @include container;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+  
+  .produto-card {
+    background: rgba(15, 8, 5, 0.9);
+    border-radius: $radius-lg;
+    border: 1px solid rgba(245, 227, 200, 0.22);
+    padding: 1.3rem 1.4rem;
+    box-shadow: $shadow-soft;
+    font-size: 0.9rem;
+  
+    h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+  }
+  
   // PANETONE
   .panetone {
     @include container;
@@ -322,13 +375,54 @@
     }
   }
   
+  // CHOCOTTONES
+  .chocottones {
+    @include container;
+    margin-top: 2.2rem;
+  
+    &__title {
+      font-family: "Playfair Display", serif;
+      font-size: 1.35rem;
+      margin-bottom: 0.3rem;
+    }
+  
+    &__subtitle {
+      font-size: 0.9rem;
+      color: rgba(245, 227, 200, 0.85);
+      margin-bottom: 1rem;
+    }
+  
+    &__item {
+      position: relative;
+  
+      img {
+        width: 100%;
+        height: 210px;
+        object-fit: cover;
+        border-radius: $radius-md;
+        box-shadow: $shadow-soft;
+      }
+    }
+  
+    &__label {
+      position: absolute;
+      left: 0.8rem;
+      bottom: 0.8rem;
+      background: rgba(14, 7, 4, 0.88);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+  }
+  
   // CARDÁPIO
   .cardapio {
     @include container;
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    gap: 2rem;
-    align-items: flex-start;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
   
     &__box {
       background: rgba(15, 8, 5, 0.9);
@@ -337,6 +431,14 @@
       padding: 1.4rem 1.5rem;
       box-shadow: $shadow-soft;
       font-size: 0.9rem;
+  
+      &--premium {
+        background: linear-gradient(
+          135deg,
+          rgba(243, 224, 194, 0.14),
+          rgba(15, 8, 5, 0.96)
+        );
+      }
     }
   
     &__cols {
@@ -351,18 +453,6 @@
         li {
           margin-bottom: 0.15rem;
         }
-      }
-    }
-  
-    &__image {
-      border-radius: $radius-lg;
-      overflow: hidden;
-      box-shadow: $shadow-soft;
-  
-      img {
-        width: 100%;
-        height: 260px;
-        object-fit: cover;
       }
     }
   }
@@ -446,11 +536,36 @@
     }
   }
   
+  // FRASE FINAL
+  .quote-section {
+    padding: 2.4rem 0 2.6rem;
+    background: radial-gradient(circle at top, #241309, #120705);
+  
+    &__inner {
+      @include container;
+      text-align: center;
+    }
+  
+    &__text {
+      font-family: "Playfair Display", serif;
+      font-size: 1.3rem;
+      color: #fff4e1;
+      margin-bottom: 0.4rem;
+    }
+  
+    &__author {
+      font-size: 0.86rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(245, 227, 200, 0.8);
+    }
+  }
+  
   // FOOTER
   .footer {
     border-top: 1px solid rgba(245, 227, 200, 0.2);
     padding: 1.8rem 0 2.2rem;
-    margin-top: 1rem;
+    margin-top: 0;
     background: radial-gradient(circle at top, #241309, #110705);
   
     &__inner {
@@ -498,8 +613,8 @@
   // RESPONSIVO
   @media (max-width: 900px) {
     .hero__grid,
+    .quem-somos,
     .panetone,
-    .cardapio,
     .clientes {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -540,6 +655,10 @@
     .hero__actions {
       flex-direction: column;
       align-items: stretch;
+    }
+  
+    .clientes {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
   

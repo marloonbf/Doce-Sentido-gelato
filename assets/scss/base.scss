@@ -60,7 +60,6 @@
     color: rgba(245, 227, 200, 0.82);
   }
   
-  // animação reveal comum
   .reveal {
     opacity: 0;
     transform: translateY(18px);
@@ -72,7 +71,6 @@
     }
   }
   
-  // animação da borda girando em volta da logo
   @keyframes logo-spin {
     from {
       transform: rotate(0deg);
